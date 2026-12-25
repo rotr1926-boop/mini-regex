@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux-gcc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (C11, -O2, -Werror)
+        run: make CFLAGS=-Werror
+
+      - name: Unit, differential and CLI tests
+        run: make test
+
+      - name: AddressSanitizer, UBSan and LeakSanitizer tests
+        run: make test-san
